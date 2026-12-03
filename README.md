@@ -17,7 +17,7 @@
    npx vite build --mode onestore
    ```
    결과는 `05_build/onestore` 폴더에 생깁니다.
-2. 그 폴더 안의 파일을 이 저장소에 덮어씁니다. (`README.md` 와 `.nojekyll` 은 남겨 둡니다.)
+2. 그 폴더 안의 파일을 이 저장소에 덮어씁니다. (`README.md`, `.nojekyll`, `cg` 폴더는 남겨 둡니다.)
 3. 커밋하고 `main` 가지에 올리면 1~2분 뒤 게임 주소에 반영됩니다.
 
 ## 작동 원리
@@ -25,3 +25,14 @@
 - `index.html` 맨 위에서 원스토어 H5 Game SDK(v1.2.0)를 먼저 불러옵니다. SDK 는 게임 스크립트보다 먼저 불러와야 원스토어 앱과 연결됩니다.
 - 게임이 시작될 때 SDK 가 원스토어 앱 안인지 알려 줍니다. 앱 안이면 결제 · 광고를 원스토어 것으로 바꾸고, 결제 확인 · 소비는 게임 서버(Supabase 서버 함수 `onestore-iap`)가 원스토어 서버에 물어 처리합니다.
 - `.nojekyll` 파일은 GitHub Pages 가 파일을 바꾸지 않고 그대로 내보내게 합니다.
+
+## 크레이지게임즈판 (`cg` 폴더)
+
+크레이지게임즈(CrazyGames)는 이 주소를 iframe 으로 불러옵니다: https://kimdoyeop1.github.io/nyang-web/cg/
+
+- 결제 · 외부 광고가 없는 빌드입니다. 광고 자리는 광고 없이 바로 보상합니다.
+- 크레이지게임즈 SDK v3 를 먼저 불러오고, 기록을 SDK 데이터 모듈(크레이지게임즈 계정)에도 남깁니다.
+- 새 버전을 올리는 순서
+  1. 비공개 저장소의 `04_game` 폴더에서 `npx vite build --mode crazygames` 를 실행합니다. 결과는 `05_build/crazygames` 에 생깁니다.
+  2. 이 저장소의 `cg` 폴더를 지우고 그 결과 폴더를 `cg` 라는 이름으로 복사합니다.
+  3. 커밋하고 `main` 가지에 올립니다.
